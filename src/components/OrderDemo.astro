@@ -1,0 +1,129 @@
+---
+import Icon from "./Icon.astro";
+import OrderButton from "./OrderButton.astro";
+import { orderStates, stock } from "../content/order";
+const initial = orderStates[0];
+---
+
+<section class="showcase" id="ejemplos">
+  <div class="split">
+    <div>
+      <div class="label">
+        <span class="interactive">Demos interactivas</span>
+        <noscript>Ejemplo de ventas</noscript>
+      </div>
+      <h2>Un pedido para todo el equipo.</h2>
+      <p class="interactive">
+        Pruebe cómo el pedido #1042 actualiza las ventas, el inventario y la respuesta al cliente.
+      </p>
+      <noscript>
+        <p>
+          Al registrar las 12 cajas del pedido #1042, las ventas suben S/ 960 y quedan 40 cajas
+          disponibles.
+        </p>
+      </noscript>
+      <div class="switches interactive" role="group" aria-label="Elegir una demostración">
+        <button aria-pressed="true" aria-controls="sales">
+          <Icon name="chart" /> Reporte de ventas <Icon name="arrow" />
+        </button>
+        <button aria-pressed="false" aria-controls="inventory">
+          <Icon name="stock" /> Inventario <Icon name="arrow" />
+        </button>
+        <button aria-pressed="false" aria-controls="chat">
+          <Icon name="msg" /> Atención por WhatsApp <Icon name="arrow" />
+        </button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="app">
+        <div class="bar">
+          <span>Pedido #1042</span>
+          <span id="shortState">{initial.status}</span>
+        </div>
+        <div class="pane" id="sales">
+          <div class="metric">Ventas de la semana</div>
+          <div class="figure" id="total">
+            {initial.total}
+          </div>
+          <figure class="chart" aria-label="Ventas diarias de lunes a viernes">
+            {initial.sales.map(({ day, amount, height }) => (
+              <div class="col">
+                <small>{amount}</small>
+                <i style={{ height }}></i>
+                <small>{day}</small>
+              </div>
+            ))}
+          </figure>
+          <p class="explain interactive" id="saleText">
+            {initial.saleText}
+          </p>
+        </div>
+        <div class="pane" id="inventory" hidden>
+          <div class="metric">Café · Disponible en almacén</div>
+          <div class="figure" id="qty">
+            {initial.qty}
+          </div>
+          <div class="boxes" aria-hidden="true">
+            {Array.from({ length: stock }, () => (
+              <i></i>
+            ))}
+          </div>
+          <p class="explain" id="stockText">
+            {initial.stockText}
+          </p>
+        </div>
+        <div class="pane" id="chat" hidden>
+          <div class="metric">Conversación de ejemplo</div>
+          <p class="question">¿Cómo va mi pedido de café?</p>
+          <p class="answer" id="response">
+            {initial.response}
+          </p>
+        </div>
+        <OrderButton />
+      </div>
+      <div class="demoNote">Simulación con datos ficticios</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { orderStates } from "../content/order";
+
+  let step = 0;
+  const actions = document.querySelectorAll<HTMLButtonElement>("[data-order-action]");
+  const columns = document.querySelectorAll<HTMLElement>(".chart .col");
+
+  function advanceOrder() {
+    step = (step + 1) % orderStates.length;
+    const order = orderStates[step];
+    actions.forEach((button) => {
+      button.querySelector(".step")!.textContent = order.action;
+    });
+    document.getElementById("state")!.textContent = order.status;
+    document.getElementById("shortState")!.textContent = order.status;
+    document.getElementById("demoCaption")!.hidden = order.registered;
+    document.getElementById("impact")!.hidden = !order.registered;
+    document.getElementById("total")!.textContent = order.total;
+    columns.forEach((column, i) => {
+      column.querySelector("small")!.textContent = order.sales[i].amount;
+      column.querySelector("i")!.style.height = order.sales[i].height;
+    });
+    document.getElementById("saleText")!.textContent = order.saleText;
+    document.getElementById("qty")!.textContent = order.qty;
+    document.querySelector(".boxes")!.classList.toggle("sent", order.registered);
+    document.getElementById("stockText")!.textContent = order.stockText;
+    document.getElementById("response")!.textContent = order.response;
+  }
+  actions.forEach((button) => button.addEventListener("click", advanceOrder));
+
+  const views = document.querySelectorAll<HTMLButtonElement>(".switches button");
+  views.forEach((button) => {
+    button.addEventListener("click", () => {
+      views.forEach((view) => {
+        const selected = view === button;
+        view.setAttribute("aria-pressed", String(selected));
+        document.getElementById(view.getAttribute("aria-controls")!)!.hidden = !selected;
+      });
+    });
+  });
+</script>

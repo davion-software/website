@@ -1,0 +1,9 @@
+---
+import Icon from "./Icon.astro";
+import { orderStates } from "../content/order";
+---
+
+<button type="button" class="try interactive" data-order-action>
+  <span class="step">{orderStates[0].action}</span>
+  <Icon name="arrow" />
+</button>

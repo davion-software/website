@@ -2,45 +2,85 @@
 import { Image } from "astro:assets";
 import portrait from "../assets/founder.jpg";
 import { founder } from "../content/home";
+import Icon from "./Icon.astro";
 ---
 
-{
-  founder.enabled && (
-    <div class="mt-16 flex flex-col gap-6 rounded-xl border border-border bg-surface-1 p-6 sm:flex-row sm:items-center">
-      <Image
-        src={portrait}
-        alt={founder.photoAlt}
-        width={112}
-        height={112}
-        densities={[1, 2]}
-        loading="lazy"
-        class="size-28 shrink-0 rounded-full"
-      />
-      <div>
-        <h3 class="text-lg font-medium tracking-tight text-ink">
-          {founder.heading}
-        </h3>
-        <p class="mt-2 text-base text-ink">
-          <span class="font-medium">{founder.name}</span>
-          <span class="text-ink-secondary">, {founder.role}</span>
-        </p>
-        <p class="mt-2 max-w-xl text-base leading-relaxed text-pretty text-ink-secondary">
-          {founder.statement}
-        </p>
-        <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-          {founder.links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                rel="noopener"
-                class="link-quiet inline-flex min-h-11 items-center text-sm font-medium text-ink-secondary underline underline-offset-4"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+<section class="light-section" id="estudio">
+  <div class="split">
+    <figure class="person">
+      <div class="portrait">
+        <Image
+          alt={`Retrato de ${founder.name}`}
+          src={portrait}
+          width={345}
+          height={345}
+          densities={[1, 1.5]}
+        />
+      </div>
+      <figcaption>
+        {founder.name}
+        <small>{founder.role} · Perú</small>
+      </figcaption>
+    </figure>
+    <div>
+      <div class="label">Estudio independiente</div>
+      <h2>Hable con quien va a construir su sistema.</h2>
+      <p>
+        Soy David, fundador de Davion Software. Yo diseño y desarrollo su sistema. Desde la primera
+        llamada hasta la puesta en marcha, habla directamente conmigo.
+      </p>
+      <p>
+        Para empezar, cuénteme qué tarea le quita tiempo. Le diré qué automatizaría primero y por
+        qué.
+      </p>
+      <div class="social">
+        <a href={founder.links.linkedin} rel="me noopener noreferrer" target="_blank">
+          LinkedIn <Icon name="arrow" />
+        </a>
+        <a href={founder.links.github} rel="me noopener noreferrer" target="_blank">
+          GitHub <Icon name="arrow" />
+        </a>
+        <a href={founder.links.website} rel="me noopener noreferrer" target="_blank">
+          Sitio personal <Icon name="arrow" />
+        </a>
       </div>
     </div>
-  )
-}
+  </div>
+  <details>
+    <summary>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6" />
+      </svg>
+      Vea un ejemplo de mi recomendación inicial
+    </summary>
+    <div class="example">
+      <div>
+        <b>El problema · Ejemplo ficticio</b>
+        <p>
+          Ventas y almacén llevan archivos distintos. Al cambiar una dirección, el reparto recibe la
+          versión anterior.
+        </p>
+      </div>
+      <div>
+        <b>Qué haría primero</b>
+        <p>
+          Usaría un solo registro por pedido. Al cambiar la dirección, almacén recibiría un aviso
+          antes del despacho.
+        </p>
+      </div>
+      <div>
+        <b>Cómo lo probaríamos</b>
+        <p>
+          Corregiríamos una dirección de prueba y verificaríamos juntos qué ve la persona que
+          prepara el envío.
+        </p>
+      </div>
+    </div>
+  </details>
+</section>

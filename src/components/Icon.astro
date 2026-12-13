@@ -1,0 +1,58 @@
+---
+interface Props {
+  name:
+    | "msg"
+    | "stock"
+    | "chart"
+    | "internal"
+    | "auto"
+    | "product"
+    | "upgrade"
+    | "up"
+    | "copy"
+    | "arrow";
+}
+const { name } = Astro.props;
+---
+
+<svg
+  class={name === "arrow" ? "arr" : "icon"}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === "msg" && (
+    <path d="M20 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3zM7 8h9m-9 5h6" />
+  )}
+  {name === "stock" && <path d="M3 7 12 2l9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7 5l10 5.5v4" />}
+  {name === "chart" && <path d="M3 3v17h18M8 16v-5m5 5V5m5 11V8" />}
+  {name === "internal" && (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M2 9h20M9 9v11" />
+    </>
+  )}
+  {name === "auto" && (
+    <>
+      <circle cx="5" cy="6" r="3" />
+      <circle cx="19" cy="18" r="3" />
+      <path d="M8 6h7a3 3 0 1 1 0 6H9a3 3 0 1 0 0 6h7" />
+    </>
+  )}
+  {name === "product" && <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />}
+  {name === "upgrade" && (
+    <path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6" />
+  )}
+  {name === "up" && <path d="M12 21V3m-7 7 7-7 7 7" />}
+  {name === "copy" && (
+    <>
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M4.5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v.5" />
+    </>
+  )}
+  {name === "arrow" && <path d="M4 12h16m-7-7 7 7-7 7" />}
+</svg>

@@ -1,6 +1,6 @@
 # Davion Software website
 
-Marketing site for [davionsoftware.com](https://davionsoftware.com). Spanish is the primary language. This repository currently ships a static Home page.
+Marketing site for [davionsoftware.com](https://davionsoftware.com). Spanish is the primary language. The homepage is prerendered. The order demo uses fictional data and runs locally in the browser. It resets on reload and sends no orders or messages.
 
 ## Stack
 
@@ -52,7 +52,7 @@ npm run check
 npm run test:copy
 ```
 
-`test:copy` expects a completed `npm run build`. With the Cloudflare adapter, Home HTML is at `dist/client/index.html`. It asserts Home copy, the four official capabilities, Brand Foundations colors, and the absence of an invented email.
+`test:copy` expects a completed `npm run build`. With the Cloudflare adapter, Home HTML is at `dist/client/index.html`. It asserts Home copy, the five services, order demo, internal links, FAQ schema, Brand Foundations colors, and the absence of an invented email.
 
 ## Social image
 

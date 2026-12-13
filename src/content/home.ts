@@ -5,207 +5,108 @@ export const brand = {
 } as const;
 
 export const home = {
-  heroLead: "Software para el trabajo",
-  heroTail: "que hoy se hace a mano.",
+  heroLead: "De WhatsApp",
+  heroTail: "a su sistema.",
   oneLiner:
-    "Reemplazamos hojas de cálculo, chats dispersos y tareas repetidas por sistemas a medida para pymes en Perú.",
-  heroProof:
-    "Diagnóstico gratuito de 30 minutos por videollamada: le decimos qué conviene automatizar primero.",
-  who: "Estudio de software independiente en Perú.",
-  studioBody:
-    "Trabajamos con pymes y empresas cuya operación vive en hojas de cálculo, grupos de WhatsApp y tareas que alguien repite cada día. Primero entendemos cómo trabaja su equipo hoy; después construimos, por etapas, el sistema que reemplaza esa parte manual.",
-  availability: "Aceptando nuevos proyectos",
-  primaryCta: "Agendar diagnóstico gratuito",
-  capabilitiesCta: "Ver capacidades",
-  whatsappCta: "Escribir por WhatsApp",
-  footerStudio: "Estudio de software independiente en Perú.",
+    "Diseño sistemas para que su equipo registre pedidos, coordine entregas y revise las ventas sin copiar datos a Excel.",
+  description:
+    "Software a medida para pymes en Perú. Conecte WhatsApp con sus ventas e inventario. Pruebe una demo y coordine un diagnóstico gratuito con David Vargas.",
 } as const;
 
-export const tagline = {
-  heading: "Un sistema de uso diario.",
-  support: "Lo que hoy se pregunta en el chat o se busca en el Excel, el sistema ya lo tiene.",
-  columns: { heard: "Lo que se escucha hoy", fix: "Con su sistema" },
-  rows: [
-    { heard: "¿Cuál es la última versión del Excel?", fix: "Un solo registro, siempre actualizado" },
-    { heard: "Está en el grupo, sube un poco.", fix: "Avisos automáticos a la persona correcta" },
-    { heard: "Lo paso al Excel y a facturación.", fix: "Cada dato se ingresa una sola vez" },
-    { heard: "Dame hasta el lunes para el reporte.", fix: "Reportes listos cuando los necesita" },
-  ],
+export const founder = {
+  name: "David Vargas Domínguez",
+  role: "Ingeniero de software",
+  links: {
+    linkedin: "https://www.linkedin.com/in/thedavos/",
+    github: "https://github.com/thedavos",
+    website: "https://davosdo.dev",
+  },
 } as const;
 
-export const principles = [
+export const capabilities = [
   {
-    title: "Decisiones por escrito",
+    icon: "internal",
+    name: "Sistemas internos",
     description:
-      "Alcance, plazos y costos quedan documentados antes de escribir código.",
+      "Controle pedidos, inventario y cobros desde un mismo lugar. Cada persona ve lo que necesita para trabajar.",
   },
   {
-    title: "Entregas pequeñas y verificables",
+    icon: "auto",
+    name: "Automatización e IA",
     description:
-      "Avances funcionales cada semana, en lugar de promesas a meses vista.",
+      "Extraiga datos de facturas, revise los casos dudosos y envíe los registros aprobados a su sistema.",
   },
   {
-    title: "Trato directo con quien construye",
+    icon: "msg",
+    name: "Páginas web y mensajería",
     description:
-      "Sin capas intermedias: la persona que diseña su sistema responde sus preguntas.",
+      "Convierta visitas en consultas. Un asistente responde las preguntas frecuentes y deriva las demás a su equipo.",
+  },
+  {
+    icon: "product",
+    name: "Productos digitales",
+    description:
+      "Pruebe su idea con una primera versión web o móvil que sus usuarios puedan usar de principio a fin.",
+  },
+  {
+    icon: "upgrade",
+    name: "Modernización de software",
+    description:
+      "Mejore por etapas el sistema que ya utiliza, empezando por la pantalla o el proceso que más demora a su equipo.",
   },
 ] as const;
-
-export const processHeading = "Cómo trabajamos";
 
 export const process = [
   {
     title: "Diagnóstico",
     description:
-      "Una videollamada de 30 minutos para entender cómo opera su equipo hoy y dónde se pierde el tiempo.",
-    receive: "Una recomendación de qué conviene automatizar primero.",
+      "En 30 minutos revisamos una tarea real y elegimos el primer cambio que vale la pena probar.",
   },
   {
-    title: "Propuesta por escrito",
-    description:
-      "Alcance, plazos y costo quedan documentados antes de escribir una línea de código.",
-    receive: "Un documento que puede revisar, ajustar y aprobar.",
+    title: "Propuesta",
+    description: "Recibe por escrito el alcance, el costo y los plazos. Usted decide si avanzamos.",
   },
   {
-    title: "Entregas pequeñas",
-    description:
-      "Avanzamos por partes que su equipo puede probar cada semana, no con una gran entrega al final.",
-    receive: "Avances funcionales que verifica en uso real.",
+    title: "Desarrollo",
+    description: "Cada semana prueba un avance con su equipo. Ajustamos juntos lo que haga falta.",
   },
   {
-    title: "Soporte",
+    title: "Puesta en marcha",
     description:
-      "Acompañamos la puesta en marcha y ajustamos el sistema con el uso diario.",
-    receive: "Contacto directo con quien construyó su sistema.",
+      "Acompaño a su equipo al empezar a usar el sistema y atiendo sus consultas directamente.",
   },
 ] as const;
-
-export const founder = {
-  enabled: true,
-  heading: "Quién construye",
-  name: "David Vargas Domínguez",
-  role: "Ingeniero de software",
-  statement:
-    "Diseño y construyo cada sistema de Davion, y respondo directamente sus preguntas durante el proyecto.",
-  photoAlt: "Retrato de David Vargas Domínguez",
-  links: [
-    { label: "GitHub", href: "https://github.com/thedavos" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/thedavos/" },
-    { label: "davosdo.dev", href: "https://davosdo.dev" },
-  ],
-} as const;
-
-export const capabilitiesHeading = "Capacidades";
-
-export const capabilities = [
-  {
-    icon: "product",
-    name: "Productos digitales",
-    pain: "¿Tiene una idea de producto y no sabe por dónde empezar a construirla?",
-    delivery:
-      "Una primera versión usable para validar con usuarios reales, sobre una base técnica que aguanta crecer.",
-    tools: ["TypeScript", "Astro", "Flutter", "Supabase", "Cloudflare"] as string[],
-  },
-  {
-    icon: "internal",
-    name: "Sistemas internos",
-    pain: "¿Su equipo copia los mismos datos en tres lugares?",
-    delivery:
-      "Un sistema a medida que reemplaza las hojas de cálculo: un solo lugar para registrar, consultar y reportar, con permisos por persona.",
-    tools: ["TypeScript", "Supabase", "PostgreSQL", "Metabase", "Google Sheets"] as string[],
-  },
-  {
-    icon: "automation",
-    name: "Automatización e IA",
-    pain: "¿Alguien de su equipo pasa horas en tareas que se repiten igual cada semana?",
-    delivery:
-      "Integraciones entre sus herramientas, lectura automática de documentos y flujos que registran, avisan y responden sin trabajo manual.",
-    tools: ["n8n", "AWS Bedrock", "Cloudflare Workers", "Telegram", "Google Sheets"] as string[],
-  },
-  {
-    icon: "modernization",
-    name: "Modernización",
-    pain: "¿Su sistema actual es lento, difícil de cambiar o nadie se atreve a tocarlo?",
-    delivery:
-      "Una revisión del sistema existente y mejoras por etapas en interfaz, rendimiento y mantenimiento, sin detener la operación.",
-    tools: ["TypeScript", "Astro", "Tailwind CSS", "Cloudflare"] as string[],
-  },
-  {
-    icon: "messaging",
-    name: "Landings y agentes de mensajería",
-    pain: "¿Se le escapan consultas de clientes por WhatsApp, Instagram o Facebook?",
-    delivery:
-      "Una landing clara para su oferta y un agente que responde lo frecuente y deriva a su equipo lo que necesita una persona.",
-    tools: ["Astro", "Tailwind CSS", "n8n", "WhatsApp Business API"] as string[],
-  },
-] as const;
-
-export type CapabilityIcon = (typeof capabilities)[number]["icon"];
-
-export const projectsHeading = "Proyectos";
-
-export const testimonialsHeading = "Testimonios";
-
-export const faqHeading = "Preguntas frecuentes";
 
 export const faq = [
   {
-    question: "¿Cómo empezamos?",
+    question: "¿Cuánto cuesta un sistema a medida?",
     answer:
-      "Con un diagnóstico gratuito de 30 minutos por videollamada. Cuéntenos qué le quita tiempo a su equipo y cómo opera hoy, y le decimos qué conviene automatizar primero. No pedimos un brief largo para conversar.",
+      "El precio depende de las tareas, las integraciones y el número de perfiles que necesita. Después de la llamada, le envío una propuesta con el costo y los plazos para que pueda decidir antes de empezar.",
   },
   {
-    question: "¿Necesito un equipo técnico o un documento de requisitos?",
+    question: "¿Qué necesito para la primera llamada?",
     answer:
-      "No. Si su negocio depende de hojas de cálculo, chats dispersos o procesos manuales, ese es nuestro punto de partida.",
+      "Basta con un ejemplo de una tarea que le quite tiempo. Puede mostrar una hoja de cálculo sin datos sensibles o contarme cómo llega un pedido y qué hace su equipo después.",
   },
   {
-    question: "¿Qué construyen?",
+    question: "¿Podemos seguir usando Excel o WhatsApp?",
     answer:
-      "Productos digitales, sistemas internos, automatización e IA, modernización de software que ya existe, y landings con agentes de mensajería para WhatsApp, Instagram y Facebook. El alcance de cada proyecto queda por escrito antes de código.",
+      "Sí. Primero revisamos qué herramientas conviene conservar y qué permiten sus integraciones. Si basta con conectar lo que ya usa, esa será mi primera recomendación.",
   },
   {
-    question: "¿Cuánto tarda la primera entrega?",
+    question: "¿Cuándo podré probar el sistema?",
     answer:
-      "Trabajamos con entregas pequeñas y verificables. Avances funcionales cada semana, en lugar de promesas a meses vista.",
+      "Durante el desarrollo le mostraré avances funcionales cada semana. La fecha de la primera entrega y la puesta en marcha se acuerdan por escrito en la propuesta.",
   },
   {
-    question: "¿Cómo se define el precio?",
+    question: "¿Qué pasa después del lanzamiento?",
     answer:
-      "Alcance, plazos y costos quedan documentados antes de escribir código. No empezamos a construir sin ese escrito.",
-  },
-  {
-    question: "¿Con quién hablo durante el proyecto?",
-    answer:
-      "Trato directo con quien construye. Sin capas intermedias: la persona que diseña su sistema responde sus preguntas.",
-  },
-  {
-    question: "¿Y si todavía no sabemos exactamente qué hay que construir?",
-    answer:
-      "El primer paso es entender la operación. El alcance se escribe después de esa conversación, no antes.",
+      "Le acompaño durante la puesta en marcha. El alcance y la duración del soporte se detallan en la propuesta, junto con las condiciones para cambios posteriores.",
   },
 ] as const;
 
-export const coda = {
-  heading: "Diagnóstico gratuito de 30 minutos",
-  support:
-    "Por videollamada. Cuéntenos qué le quita tiempo a su equipo y le decimos qué conviene automatizar primero. Sin contrato para conversar.",
-  calendarAction: "Agendar en el calendario",
-  stepsLabel: "En la llamada",
-  steps: [
-    "Nos cuenta cómo opera su equipo hoy.",
-    "Identificamos dónde se pierde más tiempo.",
-    "Sale con una recomendación de qué automatizar primero.",
-  ],
-  directHeading: "¿Prefiere escribir?",
-  directBody: "Le responde directamente la persona que diseña y construye su sistema.",
-  emailLabel: "Correo",
-  phoneLabel: "WhatsApp",
-  phoneDisplay: "+51 996 004 562",
-  copyAction: "Copiar correo",
-  copied: "Correo copiado",
-  copyFailed: "No se pudo copiar el correo",
-} as const;
+export const projectsHeading = "Proyectos";
+export const testimonialsHeading = "Testimonios";
 
 export const links = {
   github: "https://github.com/davion-software",
@@ -215,7 +116,7 @@ export const links = {
   whatsappDiagnostic: `https://wa.me/51996004562?text=${encodeURIComponent(
     "Hola, quiero agendar el diagnóstico gratuito de 30 minutos por videollamada.",
   )}`,
-  calendar: null as string | null,
+  phoneDisplay: "+51 996 004 562",
   emailAddress: "hola@davionsoftware.com",
   email: `mailto:hola@davionsoftware.com?subject=${encodeURIComponent(
     "Conversar sobre un proyecto",
@@ -250,9 +151,10 @@ export const company = {
 } as const;
 
 export const nav: NavItem[] = [
-  { href: "#capacidades", label: "Capacidades" },
-  { href: "#como-trabajamos", label: "Cómo trabajamos" },
-  ...(projects.length > 0 ? [{ href: "#proyectos", label: "Proyectos" }] : []),
   { href: "#estudio", label: "Estudio" },
+  { href: "#ejemplos", label: "Demos" },
+  { href: "#servicios", label: "Servicios" },
+  ...(projects.length > 0 ? [{ href: "#proyectos", label: "Proyectos" }] : []),
+  { href: "#proceso", label: "Proceso" },
   { href: "#contacto", label: "Contacto" },
 ];
